@@ -1,0 +1,116 @@
+@UserManagementAPI_HostAddress = http://localhost:5174
+@ApiToken = techhive-secure-token
+
+GET {{UserManagementAPI_HostAddress}}/api/users
+Authorization: Bearer {{ApiToken}}
+Accept: application/json
+
+###
+
+GET {{UserManagementAPI_HostAddress}}/api/users
+Accept: application/json
+
+###
+
+GET {{UserManagementAPI_HostAddress}}/api/users
+Authorization: Bearer invalid-token
+Accept: application/json
+
+###
+
+GET {{UserManagementAPI_HostAddress}}/api/users/1
+Authorization: Bearer {{ApiToken}}
+Accept: application/json
+
+###
+
+GET {{UserManagementAPI_HostAddress}}/api/users/999
+Authorization: Bearer {{ApiToken}}
+Accept: application/json
+
+###
+
+GET {{UserManagementAPI_HostAddress}}/api/users/0
+Authorization: Bearer {{ApiToken}}
+Accept: application/json
+
+###
+
+POST {{UserManagementAPI_HostAddress}}/api/users
+Authorization: Bearer {{ApiToken}}
+Content-Type: application/json
+
+{
+  "name": "Layla Chen",
+  "email": "layla.chen@techhive.local",
+  "department": "IT Support",
+  "isActive": true
+}
+
+###
+
+POST {{UserManagementAPI_HostAddress}}/api/users
+Authorization: Bearer {{ApiToken}}
+Content-Type: application/json
+
+{
+  "name": "",
+  "email": "not-an-email",
+  "department": "",
+  "isActive": true
+}
+
+###
+
+POST {{UserManagementAPI_HostAddress}}/api/users
+Authorization: Bearer {{ApiToken}}
+Content-Type: application/json
+
+{
+  "name": "Duplicate Email",
+  "email": "amina.hassan@techhive.local",
+  "department": "IT",
+  "isActive": true
+}
+
+###
+
+PUT {{UserManagementAPI_HostAddress}}/api/users/1
+Authorization: Bearer {{ApiToken}}
+Content-Type: application/json
+
+{
+  "name": "Amina Hassan",
+  "email": "amina.hassan@techhive.local",
+  "department": "People Operations",
+  "isActive": true
+}
+
+###
+
+PUT {{UserManagementAPI_HostAddress}}/api/users/999
+Authorization: Bearer {{ApiToken}}
+Content-Type: application/json
+
+{
+  "name": "Missing User",
+  "email": "missing.user@techhive.local",
+  "department": "IT",
+  "isActive": true
+}
+
+###
+
+DELETE {{UserManagementAPI_HostAddress}}/api/users/2
+Authorization: Bearer {{ApiToken}}
+
+###
+
+DELETE {{UserManagementAPI_HostAddress}}/api/users/999
+Authorization: Bearer {{ApiToken}}
+
+###
+
+GET {{UserManagementAPI_HostAddress}}/api/test/error
+Authorization: Bearer {{ApiToken}}
+Accept: application/json
